@@ -490,3 +490,72 @@ Once QGroundControl is open, it will **automatically detect and connect** to the
 > 🎉 **Enjoy your PX4 SITL Gazebo simulation with QGroundControl!**
 >
 > You now have a fully functional drone simulation environment. You can use QGroundControl to arm the drone, set flight modes, plan missions, and observe telemetry — all without any real hardware.
+
+
+
+
+# ROS 2 Humble Installation (Ubuntu 22.04)
+
+This project uses **ROS 2 Humble Hawksbill** for communication, robotics middleware, and integration with PX4 SITL, Gazebo, and MAVSDK.
+
+ROS 2 provides:
+
+- Real-time robot/drone communication
+- DDS-based messaging system
+- Sensor and telemetry streaming
+- Offboard drone control
+- AI and autonomous robotics integration
+- Seamless PX4 ecosystem support
+
+> Recommended OS: **Ubuntu 22.04 LTS**
+
+---
+
+# Install ROS 2 Humble
+
+## 1️⃣ Setup Locale
+
+```bash
+sudo apt update && sudo apt install locales
+
+sudo locale-gen en_US en_US.UTF-8
+
+sudo update-locale LC_ALL=en_US.UTF-8 LANG=en_US.UTF-8
+
+export LANG=en_US.UTF-8
+
+
+
+---
+
+# ROS 2 Communication Setup (Optional)
+
+If you want to connect PX4 SITL with ROS 2 applications, install and run the **Micro XRCE-DDS Agent**.  
+This agent acts as a bridge between PX4 uORB messages and ROS 2 DDS communication.
+
+## What This Does
+
+- Enables communication between PX4 and ROS 2
+- Allows ROS 2 nodes to subscribe/publish PX4 topics
+- Required for ROS 2 offboard control, telemetry, sensor streaming, and autonomous workflows
+- Creates a DDS bridge over UDP on port `8888`
+
+---
+
+ROS 2 Communication Setup or Micro XRCE-DDS Agent Setup.
+
+## Install Micro XRCE-DDS Agent
+
+Open a new terminal and run:
+
+```bash
+git clone https://github.com/eProsima/Micro-XRCE-DDS-Agent.git
+cd Micro-XRCE-DDS-Agent
+
+mkdir build && cd build
+
+cmake ..
+make
+
+sudo make install
+sudo ldconfig /usr/local/lib/
